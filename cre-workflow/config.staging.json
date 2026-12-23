@@ -1,0 +1,10 @@
+{
+  "chainName": "ethereum-testnet-sepolia",
+  "chainId": 11155111,
+  "sepoliaRpcUrl": "${SEPOLIA_RPC_URL}",
+  "freezeRegistryAddress": "",
+  "mockNftAddress": "",
+  "forwarderAddress": "0x15fC6ae953E024d975e77382eEeC56A9101f9F88",
+  "goplusApiBaseUrl": "https://api.gopluslabs.io",
+  "gasLimit": "500000"
+}
