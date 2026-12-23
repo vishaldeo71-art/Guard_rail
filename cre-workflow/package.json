@@ -1,0 +1,16 @@
+{
+  "name": "guard-rail-cre-workflow",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@chainlink/cre-sdk": "^1.23.0",
+    "viem": "^2.38.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}
