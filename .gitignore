@@ -1,0 +1,14 @@
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+secrets/
+keys/
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+
+# JavaScript dependencies
+node_modules/
