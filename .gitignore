@@ -1,14 +1,5 @@
-# Local environment files and secrets
+node_modules
+.next
 .env
-.env.*
-!.env.example
-secrets/
-keys/
-*.pem
-*.key
-*.p12
-*.pfx
-*.keystore
-
-# JavaScript dependencies
-node_modules/
+*.db
+prisma/dev.db
