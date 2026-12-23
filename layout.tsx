@@ -1,0 +1,5 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import { Providers } from "@/components/providers";
+export const metadata: Metadata = { title: "NFT Fraud Registry", description: "Public on-chain registry of flagged NFTs on Sepolia." };
+export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body><Providers><div className="min-h-screen"><header className="border-b border-[#E1E4EA] bg-white"><div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"><a href="/" className="font-extrabold tracking-tight text-lg">NFT <span className="text-[#3340C4]">Fraud Registry</span></a><nav className="flex items-center gap-2 text-sm"><a className="navlink" href="/dashboard">Dashboard</a><a className="navlink" href="/check">Check any NFT</a><a className="navlink" href="/login">Sign in</a></nav></div></header><main className="mx-auto max-w-6xl px-5 py-8">{children}</main><footer className="mx-auto max-w-6xl px-5 py-8 text-xs text-slate-500">Sepolia testnet demo. Registry flags are warnings, not proof.</footer></div></Providers></body></html>; }

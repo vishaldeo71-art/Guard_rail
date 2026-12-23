@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum AccountType {
+  REPORTER
+  PARTNER
+}
+
+enum ReportStatus {
+  SUBMITTED
+  VERIFYING
+  FLAGGED
+  REJECTED
+}
+
+model User {
+  id             String @id @default(cuid())
+  primaryAddress String @unique
+  displayName    String
+  email          String?
+  accountType    AccountType
+  orgName        String?
+  orgWebsite     String?
+  orgType        String?
+  useCase        String?
+  notifyEmail    Boolean @default(false)
+  createdAt      DateTime @default(now())
+  wallets        LinkedWallet[]
+  reports        Report[]
+  apiKeys        ApiKey[]
+}
+
+model LinkedWallet {
+  id        String @id @default(cuid())
+  userId    String
+  address   String @unique
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Report {
+  id          String @id @default(cuid())
+  userId      String
+  nftContract String
+  tokenId     String
+  txHash      String
+  status      ReportStatus @default(SUBMITTED)
+  createdAt   DateTime @default(now())
+  user        User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ApiKey {
+  id        String @id @default(cuid())
+  userId    String
+  prefix    String
+  hash      String
+  createdAt DateTime @default(now())
+  revokedAt DateTime?
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
